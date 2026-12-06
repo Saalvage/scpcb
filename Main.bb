@@ -5319,6 +5319,20 @@ Function DrawGUI()
 						
 						If GetINIInt2(iniStr, loc, "stomachache") Lor GetINIInt2(iniStr, loc, "stomach ache") Then SCP1025state[3]=Max(1, SCP1025state[3])
 						
+						If GetINIInt2(iniStr, loc, "amnesia") Then
+							For npc.NPCs = Each NPCs
+								If npc\NPCtype = NPCtype096 And npc\State >= 1 And npc\State <= 4 And npc\Target = Null Then
+									npc\State = 6
+									If npc\SoundChn<>0
+										StopStream_Strict(npc\SoundChn) : npc\SoundChn=0 : npc\SoundChn_isStream = False
+									EndIf
+									If npc\SoundChn2<>0
+										StopStream_Strict(npc\SoundChn2) : npc\SoundChn2=0 : npc\SoundChn2_isStream = False
+									EndIf
+								EndIf
+							Next
+						EndIf
+
 						;the state of refined drinks is more than 1.0 (fine setting increases it by 1, very fine doubles it)
 						strtemp = GetINIString2(iniStr, loc, "blink effect")
 						If strtemp <> "" Then BlinkEffect = Float(strtemp)^SelectedItem\state

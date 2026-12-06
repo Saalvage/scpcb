@@ -1674,6 +1674,20 @@ Function UpdateNPCs()
 							EndIf
 						EndIf
 						;[End Block]
+					Case 6 ; Return to idle
+						;[Block]
+						DebugLog(n\Frame)
+						If n\Frame >= 677 And n\Frame <= 737 Then
+							AnimateNPC(n,737,677,-0.15,False)
+							If n\Frame = 677 Then n\State = 5 : n\State2 = 0
+						Else If n\Frame > 737 And n\Frame <= 822 Then
+							AnimateNPC(n,822,737,-0.2,False)
+						Else
+							SetNPCFrame(n, 422)
+							n\State = 5
+							n\State2 = 0
+						EndIf
+						;[End Block]
 				End Select
 				
 				;ResetEntity(n\Collider)
